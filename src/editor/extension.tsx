@@ -4,6 +4,7 @@ import {
   defineEditorExtension,
   insertSourceBlock,
   sourceBlockParagraphBehavior,
+  type EditorDragPreviewData,
 } from "@tau/plugins";
 import { TikzBlock } from "./TikzBlock";
 import { sourceHtml } from "./markdown";
@@ -17,7 +18,14 @@ export const tikzExtension = defineEditorExtension({
       dataVersion: 1,
       collaboration: { textFields: ["content"] },
       kind: "block",
-      drag: true,
+      drag: {
+        self: true,
+        children: true,
+        preview: (element): EditorDragPreviewData =>
+          element.content.trim()
+            ? { label: "TikZ", text: element.content, variant: "code", icon: "diagram" }
+            : { label: "TikZ", icon: "diagram" },
+      },
       isVoid: true,
       isEmpty: element => !element.content,
       render: props => <TikzBlock {...props} />,
